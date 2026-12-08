@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLIR Scout Pro | Planejamento estratégico da campanha</title>
+  <meta name="description" content="Proposta de campanha da ATM Brasil para trabalho em busca e resgate civil, com estratégia AIDA e piloto de 90 dias.">
+  <style>
+    .slide { color: #212420; background: #f8f5ec; font-family: Arial, Helvetica, sans-serif; }
+    .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide .sheet { position: relative; margin: 0 auto; max-width: 1152px; min-height: 648px; padding: 46px 64px 78px; overflow: hidden; }
+    .slide .section-label { color: #93401d; margin: 0 0 22px; font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: 2px; }
+    .slide h1, .slide h2, .slide h3, .slide p, .slide figure, .slide dl, .slide dd { margin: 0; }
+    .slide h2 { font-size: 52px; letter-spacing: -2.6px; line-height: 1.02; max-width: 1040px; }
+    .slide h3 { font-size: 24px; line-height: 1.12; letter-spacing: -.55px; }
+    .slide p, .slide dd { font-size: 20px; line-height: 1.38; }
+    .slide strong { font-weight: 760; }
+    .slide .muted { color: #52574e; }
+    .slide .small { font-size: 16px; line-height: 1.38; }
+    .slide .intro { max-width: 860px; margin-top: 18px; color: #52574e; }
+    .slide .foot { position: absolute; inset: auto 64px 27px; display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #cfcabf; padding-top: 12px; color: #53564e; font-size: 13px; font-weight: 700; }
+    .slide a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .slide a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .slide .dark { background: #1c211e; color: #faf6ea; }
+    .slide .dark .section-label { color: #ffab72; }
+    .slide .dark .foot { border-color: #555c53; color: #cbcbbf; }
+    .slide .dark .muted, .slide .dark .intro { color: #d0d3c8; }
+    .slide .cover { padding-top: 54px; isolation: isolate; }
+    .slide .cover::before { position: absolute; content: ""; inset: 0 0 0 50%; clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(145deg,#f4a877 14%,#f08546 56%,#d36334 100%); z-index: -1; }
+    .slide .cover-title { font-size: 102px; font-weight: 800; letter-spacing: -6px; line-height: .87; max-width: 600px; }
+    .slide .cover-title span { display: block; }
+    .slide .cover .section-label { margin-top: 58px; margin-bottom: 26px; }
+    .slide .cover-sub { max-width: 430px; margin-top: 26px; color: #e2e2d7; font-size: 25px; }
+    .slide .brand { display: inline-flex; padding: 8px 11px; background: #f8f5ec; }
+    .slide .brand img { display: block; width: 104px; height: auto; }
+    .slide .cover-product { position: absolute; right: 24px; top: 206px; width: 548px; height: auto; transform: rotate(-14deg); filter: drop-shadow(0 34px 24px #32190866); }
+    .slide .cover-meta { position: absolute; bottom: 44px; left: 64px; color: #cdd1c7; font-size: 15px; }
+    .slide .stat-grid { display: grid; grid-template-columns: 465px 1fr; gap: 50px; margin-top: 36px; }
+    .slide .lead-stat { background: #f3dac4; padding: 24px 28px; min-height: 267px; }
+    .slide .lead-stat strong { display: block; font-size: 118px; line-height: .83; letter-spacing: -8px; color: #9a3d19; }
+    .slide .lead-stat h3 { margin-top: 16px; margin-bottom: 10px; font-size: 27px; }
+    .slide .rule-stack > div { padding: 14px 0; border-top: 1px solid #cfcabf; }
+    .slide .rule-stack h3 { margin-bottom: 7px; }
+    .slide .rule-stack p { font-size: 18px; }
+    .slide .audience-grid { display: grid; grid-template-columns: 360px 1fr; gap: 48px; margin-top: 36px; }
+    .slide .persona { padding: 29px 28px; background: #1c211e; color: #faf6ea; }
+    .slide .persona .section-label { color: #ffab72; margin-bottom: 14px; }
+    .slide .persona h3 { font-size: 34px; line-height: 1.04; margin-bottom: 14px; }
+    .slide .persona p { font-size: 19px; color: #e1e3d9; }
+    .slide .proof-grid { display: grid; grid-template-columns: 460px 1fr; gap: 46px; margin-top: 29px; }
+    .slide .handheld { display: grid; place-items: center; min-height: 322px; margin: 0; overflow: hidden; background: #e7cbb6; clip-path: polygon(0 0,100% 0,100% 86%,88% 100%,0 100%); }
+    .slide .handheld img { display: block; width: 414px; height: auto; align-self: end; margin-top: 26px; filter: drop-shadow(0 16px 16px #42291833); }
+    .slide .offer-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; margin-top: 33px; }
+    .slide .offer-route { border-block: 1px solid #bcb7aa; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; padding: 20px 0; }
+    .slide .offer-route h3 { margin-bottom: 6px; color: #93401d; font-size: 27px; }
+    .slide .offer-route p { font-size: 17px; }
+    .slide .bonus { background: #f3dac4; padding: 24px; align-self: start; }
+    .slide .bonus h3 { font-size: 29px; margin-bottom: 10px; }
+    .slide .bonus p { font-size: 18px; }
+    .slide .aida-grid { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 33px; border-top: 1px solid #687064; }
+    .slide .aida-grid > div { padding: 20px 18px 0 20px; min-height: 219px; border-left: 1px solid #687064; }
+    .slide .aida-grid > div:first-child { border-left: 0; padding-left: 0; }
+    .slide .aida-grid .initial { display: block; font-size: 76px; line-height: .9; font-weight: 800; color: #ffab72; }
+    .slide .aida-grid h3 { margin: 13px 0 8px; font-size: 27px; }
+    .slide .aida-grid p { font-size: 18px; color: #ecede3; }
+    .slide .test-note { margin-top: 23px; padding: 13px 0; border-top: 1px solid #687064; color: #dedfd5; }
+    .slide .table-set { display: grid; margin-top: 29px; }
+    .slide .table-row { display: grid; grid-template-columns: 180px 1.15fr .92fr; column-gap: 27px; padding: 17px 0; border-bottom: 1px solid #cfcabf; align-items: start; }
+    .slide .table-row p { font-size: 18px; }
+    .slide .table-head { padding: 0 0 10px; color: #93401d; font-size: 15px; font-weight: 800; }
+    .slide .channel-note { margin-top: 18px; }
+    .slide .timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 23px; margin-top: 39px; }
+    .slide .timeline > div { border-top: 3px solid #a54d29; padding-top: 15px; }
+    .slide .timeline .timing { color: #93401d; font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .slide .timeline h3 { min-height: 54px; }
+    .slide .timeline p { font-size: 18px; margin-top: 8px; }
+    .slide .launch-note { margin-top: 24px; padding: 13px 17px; background: #efe5d8; }
+    .slide .budget { display: grid; grid-template-columns: 1fr .86fr; gap: 59px; margin-top: 36px; }
+    .slide .budget .money { display: block; margin-bottom: 10px; color: #ffab72; font-size: 100px; line-height: .9; font-weight: 800; letter-spacing: -6px; white-space: nowrap; }
+    .slide .budget h3 { margin-bottom: 12px; }
+    .slide .budget .muted { margin-top: 10px; }
+    .slide .scenario { border-top: 1px solid #687064; }
+    .slide .scenario > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 10px; padding: 16px 0; border-bottom: 1px solid #687064; }
+    .slide .scenario strong { color: #ffab72; font-size: 31px; }
+    .slide .scenario p { font-size: 18px; }
+    .slide .budget-note { margin-top: 24px; }
+    .slide .metrics .table-row { grid-template-columns: 190px 1.06fr .88fr; padding-top: 13px; padding-bottom: 13px; }
+    .slide .metrics .table-head { padding-top: 0; }
+    .slide .metrics .table-row h3 { font-size: 21px; }
+    .slide .metrics .table-row p { font-size: 17px; }
+    .slide .decision { background: #f3dac4; }
+    .slide .decision-grid { display: grid; grid-template-columns: .87fr 1.13fr; gap: 43px; margin-top: 37px; }
+    .slide .decision-statement { font-size: 34px; line-height: 1.13; font-weight: 750; letter-spacing: -1px; max-width: 390px; }
+    .slide .decision-tip { margin-top: 14px; }
+    .slide .decision .rule-stack > div { border-color: #bb9175; padding-top: 12px; padding-bottom: 12px; }
+    .slide .decision .foot { border-color: #bb9175; }
+
+    /* Direção visual da apresentação de produção Black Friday 2026. */
+    :root { --night:#080d13; --panel:#15212a; --paper:#f3f7f4; --gold:#f6ba2b; --green:#08734d; --light-ink:#10221f; --edge:clamp(22px,4vw,72px); }
+    html, body { min-height:100%; margin:0; background:var(--night); }
+    body { font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .deck { min-height:100dvh; }
+    .slide { display:none; min-height:100dvh; color:#f8faf9; background:radial-gradient(circle at 94% 0%,#0a75a026,transparent 35%),linear-gradient(140deg,#0d1721,var(--night) 64%); font-family:inherit; }
+    .slide.active { display:grid; align-items:center; }
+    .slide[hidden] { display:none; }
+    .slide.light { color:var(--light-ink); background:linear-gradient(135deg,#fff,#eef5ef); }
+    .slide .sheet { box-sizing:border-box; width:100%; max-width:1480px; margin:0 auto; min-height:0; padding:108px var(--edge) 88px; overflow:visible; }
+    .slide .sheet.dark { background:transparent; color:inherit; }
+    .slide .foot { display:none; }
+    .slide .section-label, .slide .dark .section-label { display:flex; align-items:center; gap:10px; color:var(--gold); margin-bottom:20px; font-size:13px; letter-spacing:.16em; }
+    .slide .section-label::before { content:""; width:26px; height:3px; background:currentColor; flex:none; }
+    .slide.light .section-label { color:var(--green); }
+    .slide h2 { font-size:clamp(36px,4.5vw,70px); max-width:1100px; letter-spacing:-.061em; }
+    .slide h3 { letter-spacing:-.032em; }
+    .slide .intro, .slide .muted, .slide .dark .intro, .slide .dark .muted { color:#b7c7c9; }
+    .slide.light .intro, .slide.light .muted { color:#476059; }
+    .slide .rule-stack > div { border-color:#40524d; }
+    .slide.light .rule-stack > div { border-color:#bdd2c4; }
+    .slide .cover { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-content:center; align-items:center; column-gap:3vw; padding-top:108px; isolation:isolate; }
+    .slide#capa { background:radial-gradient(circle at 76% 48%,#ffb11629,transparent 31%),linear-gradient(105deg,#08131b 0%,#08131b 51%,#172119 100%); }
+    .slide .cover::before { content:none; }
+    .slide .cover .section-label { grid-area:1/1; margin:0 0 23px; }
+    .slide .cover-title { grid-area:2/1; font-size:clamp(58px,8vw,120px); font-weight:780; letter-spacing:-.075em; line-height:.93; align-self:start; }
+    .slide .accent { color:var(--gold); }
+    .slide .cover-sub { grid-area:3/1; max-width:585px; font-size:clamp(19px,1.8vw,27px); color:#b7c7c9; }
+    .slide .cover-visual { grid-area:1/2/5/3; display:grid; position:relative; place-items:center; border:1px solid #f6ba2b47; border-radius:20px; padding:48px 26px; min-height:365px; background:radial-gradient(ellipse at 53% 53%,#78692a9c,transparent 59%),linear-gradient(144deg,#16232b,#0a1015); isolation:isolate; }
+    .slide .cover-visual::before { content:""; position:absolute; inset:6px -10px; border:1px solid #f6ba2b44; border-radius:22px; transform:rotate(4deg); z-index:-1; }
+    .slide .cover-product { display:block; position:static; width:100%; max-width:625px; height:auto; transform:rotate(-8deg); filter:drop-shadow(0 25px 20px #01040190); }
+    .slide .cover-meta { grid-area:4/1; position:static; display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
+    .slide .pill { border:1px solid #ffffff45; border-radius:100px; padding:10px 14px; color:#f8faf9; font-size:13px; font-weight:800; }
+    .slide .pill.gold, .slide .watch-link { color:#121a18; background:var(--gold); border-color:var(--gold); }
+    .slide .stat-grid, .slide .proof-grid, .slide .audience-grid, .slide .offer-grid, .slide .budget, .slide .decision-grid { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); gap:clamp(25px,4vw,60px); }
+    .slide .lead-stat { background:#182821; border:1px solid #53654f; border-radius:18px; }
+    .slide .lead-stat strong, .slide .budget .money, .slide .scenario strong, .slide .aida-grid .initial { color:var(--gold); }
+    .slide .persona { background:#122d26; border-radius:18px; }
+    .slide .persona .section-label { color:#f6cf69; }
+    .slide .handheld { clip-path:none; border:1px solid #f6ba2b45; border-radius:20px; min-height:300px; background:radial-gradient(ellipse at 50% 80%,#5c582749,transparent 72%),var(--panel); }
+    .slide .handheld img { width:min(94%,490px); }
+    .slide .offer-route, .slide .table-row { border-color:#c0d5c7; }
+    .slide .offer-route h3, .slide .table-head, .slide .timeline .timing { color:var(--green); }
+    .slide .bonus { background:#e5f1e8; border:1px solid #cddfd2; border-radius:18px; }
+    .slide .aida-grid { gap:14px; border-top:0; }
+    .slide .aida-grid > div, .slide .aida-grid > div:first-child { padding:22px 18px; min-height:235px; background:#ffffff0e; border:1px solid #ffffff2b; border-radius:18px; }
+    .slide .test-note { border-top:0; border-left:4px solid var(--gold); border-radius:0 10px 10px 0; padding:13px 16px; background:#f6ba2b12; }
+    .slide .timeline > div { background:white; border-color:var(--green); border-radius:12px; padding:16px 18px; }
+    .slide .launch-note { background:#fff8e5; border:1px solid #e7d7a8; border-radius:12px; }
+    .slide .timeline h3 { min-height:0; }
+    .slide .decision { background:transparent; }
+    .slide#aprovacao { background:radial-gradient(circle at 80% 25%,#ffc62729,transparent 34%),linear-gradient(125deg,#081512,#082923); }
+    .slide .decision .rule-stack > div { border-color:#4a6856; }
+    .slide .decision-statement { color:#f6ce66; }
+    .slide .video-grid { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); align-items:center; gap:clamp(24px,4vw,54px); }
+    .slide .video-plan { margin-top:20px; }
+    .slide .video-plan > div { padding:9px 0; border-top:1px solid #ffffff38; }
+    .slide .video-plan dt { color:var(--gold); font-size:16px; font-weight:850; margin-bottom:3px; }
+    .slide .video-plan dd { color:#d5e2e2; font-size:16px; }
+    .slide .video-figure { padding:10px; background:#15212a; border:1px solid #ffffff28; border-radius:18px; }
+    .slide .video-frame { display:grid; place-items:center; width:100%; aspect-ratio:16/9; overflow:hidden; background:#0a1015; border-radius:11px; color:#b7c7c9; text-align:center; }
+    .slide .video-frame > p { padding:12px; font-size:16px; }
+    .slide .video-frame iframe { width:100%; height:100%; border:0; grid-area:1/1; }
+    .slide .video-figure figcaption { padding:11px 4px 3px; color:#c5d5d2; font-size:14px; font-weight:750; }
+    .slide .bonus-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(105px,31%); gap:14px; align-items:center; }
+    .slide .bonus .charge-image { width:100%; height:auto; }
+    .slide .bonus .bonus-validation { margin-top:12px; font-size:16px; }
+    .slide .charge-link { display:inline-block; margin-top:12px; color:var(--green); font-weight:800; }
+    .slide .status-documents { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px; }
+    .slide .status-documents article { display:flex; flex-direction:column; gap:10px; padding:24px; background:#fff; border:1px solid #cddfd2; border-radius:18px; }
+    .slide .status-documents p { font-size:17px; }
+    .slide .status-documents .doc-type { color:var(--green); font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.1em; }
+    .slide .status-documents a { margin-top:auto; padding-top:8px; color:var(--green); font-weight:800; }
+    .slide .audience-source { border-top:1px solid #bdd2c4; margin-top:22px; padding-top:12px; }
+    .slide .source-links { margin-top:25px; color:#c9d8d0; }
+    .slide .watch-link { display:inline-block; margin-top:25px; padding:12px 16px; border-radius:10px; text-decoration:none; font-weight:850; }
+    .deck-brand, .deck-controls { position:fixed; left:var(--edge); right:var(--edge); z-index:10; display:flex; align-items:center; gap:14px; }
+    .deck-brand { top:20px; justify-content:space-between; pointer-events:none; }
+    .deck-brand span { color:var(--gold); font-size:12px; letter-spacing:.17em; text-transform:uppercase; font-weight:850; text-align:right; }
+    .deck-brand img { display:block; width:112px; height:47px; object-fit:contain; padding:8px 23px; background:#fff; border-radius:9px; }
+    .deck-controls { bottom:0; padding:12px 0 16px; color:#dfebea; font-size:13px; font-weight:750; background:linear-gradient(transparent,#080d13 40%); }
+    .deck-controls progress { flex:1; width:0; accent-color:var(--gold); height:6px; }
+    .deck-controls button { min-height:35px; padding:4px 9px; color:#fff; background:#14252c; border:1px solid #ffffff55; border-radius:8px; font:inherit; cursor:pointer; }
+    .deck-controls button:disabled { opacity:.44; cursor:default; }
+    body.light-slide .deck-brand span { color:#06724a; }
+    body.light-slide .deck-controls { color:#26483a; background:linear-gradient(transparent,#eef5ef 40%); }
+    body.light-slide .deck-controls button { color:#173f2e; background:white; border-color:#abc7b8; }
+    .deck-controls button:focus-visible, .slide a:focus-visible, .speaker-close:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .speaker-notes { max-width:min(640px,85vw); padding:23px; background:#f3f7f4; color:#10221f; border:0; border-radius:13px; box-shadow:0 12px 50px #0006; }
+    .speaker-notes::backdrop { background:#0008; }
+    .speaker-notes p { line-height:1.5; }
+    .speaker-close { padding:7px 10px; border:1px solid #476059; border-radius:6px; background:white; cursor:pointer; }
+    @media (max-width:980px) {
+      .slide .sheet { padding-top:91px; }
+      .slide .cover { padding-top:110px; }
+      .slide .cover-visual { min-height:285px; }
+      .slide .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .slide .aida-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .slide .aida-grid > div, .slide .aida-grid > div:first-child { min-height:0; }
+      .slide .table-row, .slide .metrics .table-row { grid-template-columns:135px minmax(0,1.1fr) minmax(0,.9fr); gap:16px; }
+    }
+    @media (max-width:700px) {
+      .slide.active { align-items:start; }
+      .slide .cover, .slide .stat-grid, .slide .proof-grid, .slide .audience-grid, .slide .offer-grid, .slide .budget, .slide .decision-grid, .slide .video-grid { grid-template-columns:1fr; }
+      .slide .status-documents { grid-template-columns:1fr; }
+      .slide .cover > * { grid-area:auto; }
+      .slide .cover-visual { order:4; min-height:175px; padding:20px; margin-top:14px; }
+      .slide .cover-product { width:min(90%,350px); transform:none; }
+      .slide .cover-meta { margin-top:0; }
+      .slide .bonus-body { grid-template-columns:minmax(0,1fr) minmax(82px,28%); }
+      .slide .cover-title { font-size:clamp(55px,12vw,87px); }
+      .slide .budget .money { font-size:clamp(58px,12vw,100px); letter-spacing:-.06em; }
+      .slide .table-row, .slide .metrics .table-row { grid-template-columns:1fr; gap:6px; }
+      .slide .table-row h3, .slide .metrics .table-row h3 { color:var(--green); }
+      .slide .table-head { position:absolute; clip-path:inset(50%); }
+      .slide .timeline > div { padding:12px; }
+      .slide .timeline h3 { font-size:21px; }
+      .slide .aida-grid .initial { font-size:48px; }
+      .slide .aida-grid h3 { font-size:23px; }
+      .slide .aida-grid p, .slide .timeline p { font-size:16px; }
+      .deck-controls { gap:7px; }
+      .deck-controls button { padding:4px 6px; }
+    }
+    @media print {
+      .deck-brand, .deck-controls, .speaker-notes { display:none; }
+      .slide, .slide[hidden] { display:block; min-height:0; break-after:page; print-color-adjust:exact; }
+      .slide .sheet { padding:35px; }
+    }
+    .slide .art-grid { display:grid; gap:clamp(12px,1.5vw,24px); margin:26px auto 0; justify-content:center; }
+    .slide .art-grid-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .slide .art-grid-two { grid-template-columns:repeat(2,minmax(0,430px)); }
+    .slide .art-grid figure { min-width:0; text-align:center; }
+    .slide .art-grid img { display:block; width:100%; height:auto; max-height:53vh; object-fit:contain; }
+    .slide .art-grid figcaption { margin-top:9px; color:#dce8e6; font-size:16px; font-weight:750; }
+    .slide.light .art-grid figcaption { color:var(--light-ink); }
+    @media (max-width:700px) {
+      .slide .art-grid-three, .slide .art-grid-two { grid-template-columns:1fr; justify-items:center; }
+      .slide .art-grid img { max-width:420px; max-height:none; }
+    }
+    .slide .problem-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(25px,4vw,60px); align-items:start; margin-top:30px; }
+    .slide .problem-highlight { padding:24px 26px; border:1px solid #587468; border-left:4px solid var(--gold); border-radius:12px; background:#152521; }
+    .slide .problem-highlight h3 { color:var(--gold); margin-bottom:11px; }
+    @media (max-width:700px) { .slide .problem-grid { grid-template-columns:1fr; } }
+    .slide#headlines { background:radial-gradient(ellipse at 18% 30%,#17362e,transparent 62%),var(--night); }
+    .slide .headline-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr); gap:clamp(30px,4vw,66px); align-items:center; }
+    .slide .headline-main h2 { margin:0; font-size:clamp(48px,5.8vw,94px); line-height:1.01; }
+    .slide .headline-support { max-width:610px; margin-top:23px; color:#d4dfd8; font-size:clamp(18px,1.42vw,24px); line-height:1.42; }
+    .slide .headline-main em { color:var(--gold); font-style:normal; white-space:nowrap; }
+    .slide .headline-alternatives { border-left:1px solid #557266; padding-left:clamp(18px,2vw,30px); }
+    .slide .headline-alternatives h3 { font-size:clamp(23px,2vw,34px); }
+    .slide .headline-alternatives ul { padding:0; margin:13px 0 0; list-style:none; }
+    .slide .headline-alternatives li { border-top:1px solid #52655c; padding:11px 0; }
+    .slide .headline-alternatives li span { color:#d5ddcf; font-size:14px; font-weight:750; }
+    .slide .headline-alternatives li p { font-size:clamp(17px,1.4vw,23px); font-weight:650; margin-top:4px; }
+    @media (max-width:760px) {
+      .slide .headline-grid { grid-template-columns:1fr; }
+      .slide .headline-main h2 { font-size:clamp(38px,8vw,64px); }
+      .slide .headline-alternatives { padding-left:0; border-left:0; }
+    }
+    .slide .audience-grid-institucional { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
+    .slide .audience-institutions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; margin:19px 0 0; padding:0; list-style:none; }
+    .slide .audience-institutions li { padding-top:10px; border-top:1px solid #607065; font-size:clamp(17px,1.6vw,25px); line-height:1.16; font-weight:750; }
+    @media (max-width:700px) {
+      .slide .audience-grid-institucional { grid-template-columns:1fr; }
+    }
+    .slide .format-comparisons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,2.6vw,42px); max-width:1260px; margin:24px auto 0; }
+    .slide .format-group { min-width:0; }
+    .slide .format-group h3 { font-size:clamp(19px,1.8vw,26px); margin:0 0 12px; }
+    .slide .format-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.5625fr); align-items:start; gap:12px; }
+    .slide .format-pair figure { min-width:0; text-align:center; }
+    .slide .format-pair img { display:block; width:100%; height:auto; }
+    .slide .format-pair figcaption { margin-top:7px; color:var(--light-ink); font-size:14px; font-weight:750; }
+    @media (max-width:760px) {
+      .slide .format-comparisons { grid-template-columns:1fr; }
+    }
+    .slide .artwork-trigger { display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+    .slide .artwork-trigger:focus-visible, .artwork-viewer button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .artwork-viewer { max-width:min(94vw,1400px); max-height:94dvh; padding:12px; border:1px solid #54646b; border-radius:12px; background:#0b131b; color:white; }
+    .artwork-viewer::backdrop { background:#02070bea; }
+    .artwork-viewer form { display:flex; justify-content:flex-end; margin-bottom:9px; }
+    .artwork-viewer img { display:block; width:auto; height:auto; max-width:min(88vw,1350px); max-height:calc(94dvh - 69px); object-fit:contain; }
+    @media print { .artwork-viewer { display:none; } }
+    .slide .video-cut-map { margin-top:18px; padding:12px 15px; border:1px solid #42584f; border-radius:11px; }
+    .slide .video-cut-map summary { cursor:pointer; color:var(--gold); font-size:16px; font-weight:800; }
+    .slide .video-cut-map summary:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+    .slide .video-cut-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:15px; }
+    .slide .video-cut-grid h3 { font-size:20px; margin-bottom:7px; }
+    .slide .video-cut-grid p { color:#e0e9e6; font-size:15px; }
+    .slide .video-cut-grid p + p { margin-top:7px; }
+    .slide .video-cut-map > p { margin-top:12px; }
+    @media (max-width:760px) { .slide .video-cut-grid { grid-template-columns:1fr; } }
+  </style>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <header class="deck-brand">
+    <img src="imagens/a3e9b6ddc521e0b15ac683ac.webp" alt="ATM Brasil">
+    <span>FLIR Scout Pro · ATM Brasil</span>
+  </header>
+  <nav class="deck-controls" aria-label="Controle da apresentação">
+    <output id="counter" aria-live="polite">1 / 16</output>
+    <progress id="progress" max="16" value="1" aria-label="Progresso da apresentação"></progress>
+    <button type="button" id="notes">Notas</button>
+    <button type="button" id="prev" aria-label="Slide anterior" title="Slide anterior">‹</button>
+    <button type="button" id="next" aria-label="Próximo slide" title="Próximo slide">›</button>
+    <button type="button" id="fullscreen" aria-label="Tela cheia" title="Tela cheia">⛶</button>
+  </nav>
+  <dialog class="speaker-notes" id="speaker" aria-labelledby="speaker-heading">
+    <h2 id="speaker-heading">Notas do apresentador</h2>
+    <p id="speaker-text"></p>
+    <form method="dialog"><button class="speaker-close">Fechar</button></form>
+  </dialog>
+
+  <dialog class="artwork-viewer" id="artwork-viewer" aria-label="Imagem ampliada">
+    <form method="dialog"><button type="submit" class="speaker-close" autofocus>Fechar imagem</button></form>
+    <img id="artwork-expanded" alt="">
+  </dialog>
+  <main class="deck" aria-label="Planejamento estratégico da campanha FLIR Scout Pro">
+    <section id="capa" class="slide active" data-speak-note="A campanha começa em uma situação concreta: uma equipe de busca precisa observar o ambiente quando a iluminação é insuficiente. A proposta é mostrar como o Scout Pro pode apoiar esse trabalho e levar quem tem essa necessidade a conversar com a ATM Brasil.">
+      <div class="sheet dark cover">
+        
+        <p class="section-label">Planejamento estratégico de campanha</p>
+        <h1 class="cover-title"><span>FLIR</span><span class="accent">Scout Pro</span></h1>
+        <p class="cover-sub">Busca e resgate civil em baixa visibilidade</p>
+        <div class="cover-visual"><img class="cover-product" src="imagens/7959a54a532ef7c33f8a588e.webp" alt="Monocular térmico FLIR Scout Pro"></div>
+        <div class="cover-meta"><span class="pill gold">Piloto de 90 dias</span><span class="pill">Proposta para validação</span></div>
+      </div>
+    </section>
+    <section id="contexto" class="slide" data-speak-note="O problema é a perda de referências visuais em uma busca com pouca iluminação. A reunião de 18 de novembro trouxe o objetivo de diversificar a aquisição além do Google. Aqui, traduzimos esse objetivo em uma aplicação concreta. Quem vive essa situação em campo orienta a escolha do público.">
+      <div class="sheet">
+        <p class="section-label">Contexto da campanha</p>
+        <h2>Quando falta luz, a equipe perde referências visuais</h2>
+        <p class="intro">Em uma busca noturna, avaliar o ambiente fica mais difícil.</p>
+        <div class="problem-grid">
+          <article class="problem-highlight">
+            <h3>O que a campanha precisa mostrar</h3>
+            <p>Onde a imagem térmica ajuda a equipe a observar o ambiente durante uma busca.</p>
+          </article>
+          <div class="rule-stack">
+            <div><h3>Oportunidade para a ATM Brasil</h3><p>Apresentar o Scout Pro em uso e ampliar a aquisição além do Google, conforme discutido na reunião.</p></div>
+            <div><h3>Resultado comercial</h3><p>Levar equipes com uma aplicação concreta a avaliar o equipamento e solicitar cotação.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="publico" class="slide light" data-speak-note="Na reunião de 18 de novembro, entre 13:02 e 13:26, Tadashi citou Polícia Civil, Polícia Militar, Corpo de Bombeiros, batalhões de fronteira, Exército, Marinha e Aeronáutica. Também mencionou pessoas com CAC, referindo-se a caçadores, colecionadores e atiradores. As fichas técnicas da FLIR citam socorristas.">
+      <div class="sheet">
+        <p class="section-label">Público-alvo · reunião de 18/11</p>
+        <h2>Os públicos citados por Tadashi</h2>
+        <div class="audience-grid audience-grid-institucional">
+          <div class="persona">
+            <p class="section-label">Em destaque na reunião</p>
+            <h3>Órgãos e forças públicas</h3>
+            <ul class="audience-institutions">
+              <li>Polícia Civil</li>
+              <li>Polícia Militar</li>
+              <li>Corpo de Bombeiros</li>
+              <li>Batalhão de Fronteira</li>
+              <li>Exército</li>
+              <li>Marinha</li>
+              <li>Aeronáutica</li>
+            </ul>
+          </div>
+          <div class="rule-stack">
+            <div>
+              <h3>Pessoas com CAC</h3>
+              <p>Caçadores, colecionadores e atiradores, conforme mencionados por Tadashi.</p>
+            </div>
+            <div>
+              <h3>Referência da FLIR</h3>
+              <p>As fichas técnicas citam <strong>socorristas</strong> (<em>first responders</em>).</p>
+            </div>
+          </div>
+        </div>
+        <p class="audience-source small muted">As fichas também listam vigilância, coleta de evidências e busca ativa. Reunião de 18/11 · 13:02 a 13:26 · <a href="https://flir.netx.net/file/asset/71094/original/attachment" target="_blank" rel="noopener">Ficha em português</a> · <a href="https://flir.netx.net/file/asset/71087/original/attachment" target="_blank" rel="noopener">Ficha em inglês</a>.</p>
+      </div>
+    </section>
+    <section id="posicionamento" class="slide" data-speak-note="Conectar os três argumentos à rotina da equipe. O sensor mostra contraste térmico na cena. O foco fixo e o campo de visão de 32 graus apoiam a avaliação do manuseio. IP67 e autonomia de até seis horas entram como dados de campo. Ver o equipamento em uso torna esses argumentos mais concretos.">
+      <div class="sheet">
+        <p class="section-label">Posicionamento e prova de produto</p>
+        <h2>O que o Scout Pro oferece a essas equipes</h2>
+        <div class="proof-grid">
+          <figure class="handheld"><img src="imagens/79b6cdd18e3db1251cb38e59.webp" alt="FLIR Scout Pro segurado com uma mão, em foto oficial do produto"></figure>
+          <div class="rule-stack">
+            <div><h3>Percepção em baixa visibilidade</h3><p>Demonstrar a imagem térmica em busca civil. O sensor tem resolução de 640 × 480.</p></div>
+            <div><h3>Facilidade de uso</h3><p>Mostrar o manuseio e explicar o foco fixo e o campo de visão de 32°.</p></div>
+            <div><h3>Uso em campo</h3><p>Apresentar proteção IP67 e autonomia de até 6 horas, conforme a FLIR.</p></div>
+          </div>
+        </div>
+        <div class="foot"><span><a href="https://www.flir.com/pt-br/products/scout-pro/">Ficha oficial FLIR</a> · Materiais oficiais no Drive</span><span>Modelo Scout Pro</span></div>
+      </div>
+    </section>
+    <section id="video" class="slide" data-speak-note="Apresentar a demonstração original e os três cortes 9:16 editados para a campanha FLIR + ATM Brasil. O Reel abre com busca e resgate. Os anúncios destacam manuseio e autonomia e direcionam para cotação. Confirmar com a FLIR a autorização de adaptação e veiculação orgânica e paga.">
+      <div class="sheet video-sheet">
+        <div class="video-grid">
+          <div>
+            <p class="section-label">Demonstração e recortes</p>
+            <h2>O Scout Pro em uso</h2>
+            <p class="intro">A demonstração da FLIR mostra a imagem térmica e o manuseio. A campanha usa <strong>três cortes verticais de 35 a 38 s</strong>, com um benefício por vídeo.</p>
+            <dl class="video-plan">
+              <div><dt>Reel orgânico</dt><dd>Mostrar o produto em uso e convidar a conhecer o Scout Pro.</dd></div>
+              <div><dt>Anúncios pagos</dt><dd>Destacar manuseio e autonomia em campo e convidar a solicitar cotação.</dd></div>
+            </dl>
+            <a class="watch-link" href="https://www.youtube.com/watch?v=6sp2m1r9R90" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a>
+          </div>
+          <figure class="video-figure">
+            <div class="video-frame" id="video-frame" data-embed="https://www.youtube.com/embed/6sp2m1r9R90">
+              <p>Use o link do YouTube para assistir ao vídeo.</p>
+            </div>
+            <figcaption>Vídeo-base da Teledyne FLIR · 1 min 37 s</figcaption>
+          </figure>
+        </div>
+        <details class="video-cut-map">
+          <summary>Assistir aos três cortes da campanha</summary>
+          <div class="video-cut-grid">
+            <article>
+              <h3>Busca e resgate</h3>
+              <p><a href="https://www.youtube.com/watch?v=6sp2m1r9R90&amp;t=36s" target="_blank" rel="noopener">00:36–00:40</a> · demonstração de busca e resgate.</p>
+              <p>Reel de 35 s com a chamada “Quando a luz acaba, a busca continua”.</p>
+              <p><a href="videos/01-busca-e-resgate.mp4" target="_blank" rel="noopener">Assistir ao Reel</a></p>
+            </article>
+            <article>
+              <h3>Manuseio com uma mão</h3>
+              <p><a href="https://www.youtube.com/watch?v=6sp2m1r9R90&amp;t=38s" target="_blank" rel="noopener">00:38–00:40</a> · uso com uma mão. <a href="https://www.youtube.com/watch?v=6sp2m1r9R90&amp;t=71s" target="_blank" rel="noopener">01:11–01:12</a> · detalhe dos controles.</p>
+              <p>Anúncio de 36 s com a chamada “Visão térmica em uma só mão”.</p>
+              <p><a href="videos/02-manuseio-com-uma-mao.mp4" target="_blank" rel="noopener">Assistir ao anúncio de manuseio</a></p>
+            </article>
+            <article>
+              <h3>Construção e autonomia</h3>
+              <p><a href="https://www.youtube.com/watch?v=6sp2m1r9R90&amp;t=67s" target="_blank" rel="noopener">01:07–01:09</a> · produto em mãos. <a href="https://www.youtube.com/watch?v=6sp2m1r9R90&amp;t=71s" target="_blank" rel="noopener">01:11–01:12</a> · close do monocular.</p>
+              <p>Anúncio de 38 s com proteção IP67, até 6 h de autonomia e estação de carregamento opcional.</p>
+              <p><a href="videos/03-construcao-e-autonomia.mp4" target="_blank" rel="noopener">Assistir ao anúncio de autonomia</a></p>
+            </article>
+          </div>
+          <p class="small muted">Cortes em 9:16 com as informações na metade superior e as imagens na metade inferior. Textos em português, marcas FLIR + ATM Brasil e trilha instrumental.</p>
+        </details>
+      </div>
+    </section>
+    <section id="oferta" class="slide light" data-speak-note="A cotação começa por WhatsApp ou formulário. Confirmar aplicação, quantidade, janela de compra e necessidade de proposta formal. Tadashi sugeriu a estação de carregamento T301005ACC como possível brinde. A ATM precisa validar estoque, margem e condições. A oferta e os dois caminhos de contato definem a ação que a mensagem deve estimular.">
+      <div class="sheet">
+        <p class="section-label">Oferta e conversão</p>
+        <h2>Da demonstração à cotação</h2>
+        <p class="intro">Quem vê uma aplicação para sua equipe pode pedir uma cotação consultiva. A ATM Brasil confirma o uso, a disponibilidade, o prazo e as condições.</p>
+        <div class="offer-grid">
+          <div>
+            <div class="offer-route">
+              <div><h3>WhatsApp</h3><p>Iniciar a conversa com o comercial.</p></div>
+              <div><h3>Formulário</h3><p>Registrar a solicitação por escrito.</p></div>
+            </div>
+            <p class="small muted">Coletar organização, cidade/UF, contato de retorno e aplicação. Validar quantidade e janela de compra no atendimento.</p>
+          </div>
+          <aside class="bonus">
+            <p class="section-label">Brinde proposto por Tadashi</p>
+            <div class="bonus-body">
+              <div>
+                <h3>Estação de carregamento FLIR Scout Pro</h3>
+                <p>Recarga via USB-C com o monocular encaixado e a base alimentada.</p>
+              </div>
+              <img class="charge-image" src="imagens/445c6deab7343a5a55b41d4e.webp" alt="Foto oficial da estação de carregamento FLIR Scout Pro">
+            </div>
+            <p class="bonus-validation">Validar estoque, margem e condições da oferta com a ATM Brasil.</p>
+            <a class="charge-link" href="https://www.flir.com/pt-br/products/scout-pro-charging-station/" target="_blank" rel="noopener noreferrer">Ver estação na FLIR</a>
+          </aside>
+        </div>
+        <div class="foot"><span><a href="https://atmbrasil.com.br/contato/">Canais da ATM Brasil</a> · <a href="https://www.flir.com/pt-br/products/scout-pro-charging-station/">Estação de carregamento FLIR</a></span><span>ATM Brasil · Scout Pro</span></div>
+      </div>
+    </section>
+    <section id="aida" class="slide" data-speak-note="AIDA conecta a situação de busca, a demonstração e o benefício a uma ação comercial. Nas três artes estáticas, manter a oferta e o CTA Saiba mais para comparar as aberturas quando houver volume. A página leva à cotação. Os recortes pagos também podem convidar diretamente a pedi-la. A headline principal reúne a situação de busca e o benefício em uma frase.">
+      <div class="sheet dark">
+        <p class="section-label">Estrutura da mensagem · AIDA</p>
+        <h2>Como a mensagem abre a conversa comercial</h2>
+        <div class="aida-grid">
+          <div><span class="initial" aria-hidden="true">A</span><h3>Atenção</h3><p>Abrir com uma busca civil em que a pouca luz dificulta a observação.</p></div>
+          <div><span class="initial" aria-hidden="true">I</span><h3>Interesse</h3><p>Mostrar a mesma cena em imagem convencional e térmica.</p></div>
+          <div><span class="initial" aria-hidden="true">D</span><h3>Desejo</h3><p>Explicar manuseio e características relevantes para o trabalho da equipe.</p></div>
+          <div><span class="initial" aria-hidden="true">A</span><h3>Ação</h3><p>Nas artes, “Saiba mais” leva à página. A cotação é pedida por WhatsApp ou formulário.</p></div>
+        </div>
+        <p class="test-note small">Variar o gancho entre busca com pouca luz, manuseio e autonomia. Manter a mesma oferta e o CTA “Saiba mais” nas três artes.</p>
+        <div class="foot"><span>Comparar contatos qualificados e pedidos de cotação</span><span>ATM Brasil · Scout Pro</span></div>
+      </div>
+    </section>
+    <section id="headlines" class="slide" data-speak-note="A headline principal é a abertura proposta para a página da campanha. Ela identifica a visão térmica e a busca com pouca luz em uma frase. O texto de apoio explica como a imagem térmica ajuda a equipe a avaliar o ambiente. As outras quatro opções podem ser avaliadas conforme o benefício que cada peça precisa demonstrar. As três artes com textos aprovados vêm em seguida.">
+      <div class="sheet">
+        <div class="headline-grid">
+          <div class="headline-main">
+            <p class="section-label">Headline principal · proposta</p>
+            <h2>Visão térmica para<br> quem busca <em>no escuro.</em></h2>
+            <p class="headline-support">O FLIR Scout Pro transforma diferenças de calor em imagem para ajudar equipes de busca e resgate a avaliar o ambiente.</p>
+          </div>
+          <div class="headline-alternatives">
+            <h3>Outras quatro opções</h3>
+            <ul>
+              <li><span>Contraste térmico</span><p>Veja os detalhes da cena pelo contraste térmico.</p></li>
+              <li><span>Campo de visão</span><p>Observe o ambiente com um campo de visão de 32°.</p></li>
+              <li><span>Proteção em campo</span><p>Visão térmica portátil com proteção IP67.</p></li>
+              <li><span>Registro em vídeo</span><p>Grave a imagem térmica para revisar depois.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="artes" class="slide" data-speak-note="Os textos aprovados partem de três motivos para prestar atenção: busca com pouca luz, operação com uma mão e autonomia. Todas as artes usam a mesma identidade e o CTA Saiba mais. Elas levam à página da campanha, que mostra a prova do produto e oferece os canais de cotação.">
+      <div class="sheet art-sheet">
+        <p class="section-label">Criativos · textos aprovados</p>
+        <h2>Três chamadas para a mesma oferta</h2>
+        <div class="art-grid art-grid-three">
+          <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Busca e resgate" title="Ampliar imagem"><img loading="lazy" width="1254" height="1254" src="imagens/36574548a3838eb08b8528a0.png" alt="Quando a luz acaba, a busca continua. Visão térmica portátil para apoiar equipes de busca e resgate em baixa visibilidade. Saiba mais."></button><figcaption>Busca e resgate</figcaption></figure>
+          <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Facilidade de uso" title="Ampliar imagem"><img loading="lazy" width="1254" height="1254" src="imagens/fec37bdb24b07dfdac594753.png" alt="Visão térmica em uma só mão. O FLIR Scout Pro tem foco fixo e controles simples para uso em campo. Saiba mais."></button><figcaption>Facilidade de uso</figcaption></figure>
+          <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Autonomia em campo" title="Ampliar imagem"><img loading="lazy" width="1254" height="1254" src="imagens/5e4e5e1a1d64772cc6e933a0.png" alt="Até 6 horas de visão térmica. Autonomia de até 6 horas e proteção IP67 em um monocular portátil. Saiba mais."></button><figcaption>Autonomia em campo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="canais" class="slide light" data-speak-note="As artes e os Reels despertam interesse. A página reúne demonstração e ficha técnica. A abordagem direta também encaminha organizações aderentes para avaliação. As pessoas podem pedir cotação pelo WhatsApp ou formulário. Registrar a origem em cada etapa permite saber quais contatos avançam, independentemente do canal de entrada.">
+      <div class="sheet">
+        <p class="section-label">Canais e peças previstas</p>
+        <h2>Da primeira visita ao pedido de cotação</h2>
+        <div class="table-set" role="table" aria-label="Canais e ações por etapa do funil">
+          <div class="table-row table-head" role="row"><span role="columnheader">Etapa</span><span role="columnheader">Onde e com qual material</span><span role="columnheader">Próxima ação</span></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Alcance</h3><p role="cell">Artes e Reels no Instagram, divulgação no LinkedIn e teste pago de vídeos na Meta (Instagram e Facebook), se aprovado.</p><p role="cell">Clicar em “Saiba mais” e visitar a página.</p></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Consideração</h3><p role="cell">Página da campanha com demonstração e ficha técnica. Abordagem comercial direta.</p><p role="cell">Avaliar se o equipamento atende à aplicação.</p></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Conversão</h3><p role="cell">WhatsApp, formulário e retorno do comercial.</p><p role="cell">Solicitar cotação e avançar para proposta.</p></div>
+        </div>
+        <p class="channel-note small muted">A ATM registra a origem de cada contato e acompanha a evolução até cotação e venda.</p>
+        <div class="foot"><span>Instagram e Facebook compõem um único teste na Meta</span><span>ATM Brasil · Scout Pro</span></div>
+      </div>
+    </section>
+    <section id="metricas" class="slide light" data-speak-note="Contar contatos distintos, com organização e aplicação compatíveis e necessidade confirmada de avaliar ou comprar. Registrar a origem do primeiro contato, cotação e fechamento. Uma venda por mês foi uma hipótese discutida, sujeita ao ciclo de compra. Calcular o custo por contato qualificado de mídia paga separadamente. A referência de orçamento ajuda a estimar esse custo.">
+      <div class="sheet metrics">
+        <p class="section-label">Meta proposta e métricas do piloto</p>
+        <h2>20 contatos qualificados em 90 dias</h2>
+        <p class="intro">Somar mídia paga, canais orgânicos e abordagem direta. A primeira revisão ocorre no dia 30.</p>
+        <div class="table-set" role="table" aria-label="Indicadores e decisões comerciais">
+          <div class="table-row table-head" role="row"><span role="columnheader">Sinal</span><span role="columnheader">O que registrar</span><span role="columnheader">Decisão que informa</span></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Alcance e tráfego</h3><p role="cell">Impressões, alcance, cliques e visitas por origem.</p><p role="cell">Onde a mensagem desperta interesse.</p></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Contatos qualificados</h3><p role="cell">Contatos recebidos, qualificação e custo por qualificado.</p><p role="cell">Onde há aderência ao público.</p></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Cotações e vendas</h3><p role="cell">Taxa de cotação, vendas, prazo de compra e custo de aquisição.</p><p role="cell">Onde atendimento e oferta precisam melhorar.</p></div>
+          <div class="table-row" role="row"><h3 role="rowheader">Retorno</h3><p role="cell">Receita, margem, ROAS e ROI quando houver dados atribuídos.</p><p role="cell">Se vale manter, ajustar ou ampliar a verba.</p></div>
+        </div>
+        <p class="channel-note small muted">Uma venda por mês é a hipótese comercial discutida. O piloto vai mostrar o volume de cotações e o tempo de fechamento.</p>
+      </div>
+    </section>
+    <section id="investimento" class="slide" data-speak-note="R$ 1.000 por mês foi a referência discutida. R$ 3.000 em três meses é uma projeção simples, sujeita a aprovação. Se 5% dos qualificados comprarem, a média seria de 20 contatos qualificados por venda. Essa taxa é ilustrativa. O teto de aquisição depende da margem e da conversão observada. Combinar a verba e os indicadores com as datas de revisão.">
+      <div class="sheet dark">
+        <p class="section-label">Investimento e cenários</p>
+        <h2>Como avaliar o custo da mídia paga</h2>
+        <div class="budget">
+          <div>
+            <strong class="money">R$ 1.000</strong>
+            <h3>por mês em mídia · referência a aprovar</h3>
+            <p class="muted">Cerca de R$ 3.000 em três meses. Produção e operação têm orçamento a definir.</p>
+          </div>
+          <div>
+            <h3>Cenários com R$ 1.000 no mês</h3>
+            <div class="scenario">
+              <div><p>10 contatos qualificados</p><strong>R$ 100</strong></div>
+              <div><p>20 contatos qualificados</p><strong>R$ 50</strong></div>
+            </div>
+            <p class="muted small">Custo por contato qualificado em cada cenário.</p>
+          </div>
+        </div>
+        <p class="budget-note small">Os cenários consideram só a mídia paga no mês. A meta de 20 contatos em 90 dias soma todas as origens.</p>
+        <div class="foot"><span>Referência de verba · reunião de 18/11</span><span>Cenários de planejamento</span></div>
+      </div>
+    </section>
+    <section id="cronograma" class="slide light" data-speak-note="Os 90 dias começam com a veiculação. Antes disso, confirmar oferta e atendimento. No dia 30, revisar os primeiros contatos e a meta. No dia 60, comparar segmentos, aplicações e regiões se houver volume. No dia 90, decidir se o piloto deve continuar, ajustar a oferta ou receber mais verba. Para colocar esse cronograma de pé, faltam as decisões da ATM e da SOUB.">
+      <div class="sheet">
+        <p class="section-label">Cronograma do piloto</p>
+        <h2>90 dias para testar, ajustar e decidir</h2>
+        <p class="intro">Cobertura nacional nos primeiros 60 dias. Usar as revisões para avaliar o público, a mensagem e a verba.</p>
+        <div class="timeline">
+          <div><p class="timing">Pré-campanha</p><h3>Validar e preparar</h3><p>Aprovar oferta e público. Revisar as artes e preparar a página e os vídeos. Testar os canais de contato.</p></div>
+          <div><p class="timing">Dias 1 a 30</p><h3>Lançar e qualificar</h3><p>Ativar orgânico e abordagem direta. Iniciar mídia se aprovada. Revisar a meta no dia 30.</p></div>
+          <div><p class="timing">Dias 31 a 60</p><h3>Ajustar mensagem</h3><p>Testar outro ângulo se houver volume. Comparar UF, aplicação e tipo de organização.</p></div>
+          <div><p class="timing">Dias 61 a 90</p><h3>Acompanhar propostas</h3><p>Priorizar as origens com melhor avanço comercial e decidir sobre o próximo ciclo.</p></div>
+        </div>
+        <p class="launch-note small"><strong>Início a definir.</strong> O piloto começa após aprovação da proposta e validação do atendimento.</p>
+        <div class="foot"><span>Revisões nos dias 30, 60 e 90</span><span>ATM Brasil · Scout Pro</span></div>
+      </div>
+    </section>
+    <section id="aprovacao" class="slide" data-speak-note="Pedir a decisão de Tadashi sobre o público, a oferta e o possível brinde. Tadashi responde também pelo comercial e define o prazo de retorno dos pedidos. SOUB e ATM alinham canal, verba e data de início. Com essas definições, fechar a revisão das artes e avançar com a página, os vídeos e a preparação do atendimento. Encerrar aqui. As duas páginas seguintes ficam para consulta.">
+      <div class="sheet decision">
+        <p class="section-label">Decisões e responsáveis</p>
+        <h2>Decisões para iniciar o piloto</h2>
+        <div class="decision-grid">
+          <div>
+            <p class="decision-statement">Público, oferta e capacidade de atender aos pedidos de cotação.</p>
+            <p class="decision-tip small muted">Após a validação comercial, revisar as artes, preparar a página de vendas e editar os vídeos.</p>
+          </div>
+          <div class="rule-stack">
+            <div><h3>Tadashi · ATM Brasil</h3><p>Validar foco em resgate civil, disponibilidade do Scout Pro, condições, garantia e viabilidade da estação de carregamento como brinde.</p></div>
+            <div><h3>Tadashi · Comercial ATM Brasil</h3><p>Coordenar o atendimento às cotações, definir o prazo de retorno e acompanhar o registro de leads, propostas e vendas.</p></div>
+            <div><h3>SOUB Digital</h3><p>Alinhar canal, verba, atribuição e data de início com a ATM Brasil.</p></div>
+          </div>
+        </div>
+        <p class="small source-links">Reunião de 18/11 · <a href="https://www.flir.com/pt-br/products/scout-pro/">Ficha do Scout Pro</a> · Drive · <a href="#referencias-visuais">Referências visuais</a> · <a href="#materiais">Documentação técnica</a></p>
+      </div>
+    </section>
+    <section id="referencias-visuais" class="slide light" data-speak-note="A peça-conceito definiu a aplicação das marcas e da paleta da ATM. A ficha visual reúne dados do Scout Pro e mostra as paletas térmicas como ilustrações. Ao lado de cada original quadrada, a versão 9:16 reorganiza o mesmo conteúdo para o formato vertical. As especificações e os PDFs oficiais ficam na página seguinte.">
+      <div class="sheet art-sheet">
+        <p class="section-label">Apêndice · referências visuais</p>
+        <h2>Identidade da campanha e ficha do produto</h2>
+        <div class="format-comparisons">
+          <article class="format-group">
+            <h3>Peça-conceito FLIR + ATM Brasil</h3>
+            <div class="format-pair">
+              <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Peça-conceito quadrada" title="Ampliar imagem"><img loading="lazy" width="1254" height="1254" src="imagens/18778d74e866994c484228dc.png" alt="Scout Pro. Projetado para o calor da ação. Monóculo de imagem térmica para profissionais da segurança pública. Saiba mais."></button><figcaption>Quadrada · 1:1</figcaption></figure>
+              <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Peça-conceito vertical" title="Ampliar imagem"><img loading="lazy" width="1080" height="1920" src="imagens/243789cd14c18559887aeef2.png" alt="Peça-conceito FLIR e ATM Brasil do Scout Pro adaptada ao formato vertical."></button><figcaption>Vertical · 9:16</figcaption></figure>
+            </div>
+          </article>
+          <article class="format-group">
+            <h3>Ficha visual do Scout Pro</h3>
+            <div class="format-pair">
+              <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Ficha visual quadrada" title="Ampliar imagem"><img loading="lazy" width="1254" height="1254" src="imagens/b95c62eded71ef764275301e.png" alt="Scout Pro com exemplos ilustrativos de quatro paletas térmicas, sensor de 640 por 480, campo de visão de 32 graus, proteção IP67 e até 6 horas de autonomia."></button><figcaption>Quadrada · 1:1</figcaption></figure>
+              <figure><button type="button" class="artwork-trigger" aria-label="Ampliar Ficha visual vertical" title="Ampliar imagem"><img loading="lazy" width="1080" height="1920" src="imagens/e114f9e35266b6bdf168c47f.png" alt="Ficha visual vertical do Scout Pro com quatro paletas térmicas e as especificações do equipamento."></button><figcaption>Vertical · 9:16</figcaption></figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="materiais" class="slide light" data-speak-note="Os três links levam aos PDFs no site da FLIR. A ficha em português sustenta a página de vendas. A versão em inglês ajuda a conferir a coluna do Scout Pro. O manual serve de base para a demonstração, perguntas frequentes e atendimento. A capacidade de armazenamento diverge entre a página oficial e os PDFs. Solicitar confirmação antes de incluir o número em qualquer peça.">
+      <div class="sheet">
+        <p class="section-label">Apêndice · documentação técnica FLIR</p>
+        <h2>O que os três documentos sustentam</h2>
+        <div class="status-documents">
+          <article>
+            <p class="doc-type">PDF · Português</p>
+            <h3>Folha de dados da série</h3>
+            <p>Base para a apresentação e a página. Sustenta resolução, campo de visão, foco, IP67, autonomia e itens inclusos.</p>
+            <a href="https://flir.netx.net/file/asset/71094/original/attachment" target="_blank" rel="noopener">Baixar ficha em português</a>
+          </article>
+          <article>
+            <p class="doc-type">PDF · Inglês</p>
+            <h3>Datasheet da série</h3>
+            <p>Conferir a coluna do Scout Pro, código 15001-0101, ao preparar a ficha técnica e a proposta comercial.</p>
+            <a href="https://flir.netx.net/file/asset/71087/original/attachment" target="_blank" rel="noopener">Baixar datasheet em inglês</a>
+          </article>
+          <article>
+            <p class="doc-type">PDF · Inglês</p>
+            <h3>Manual do Scout Pro</h3>
+            <p>Apoiar a demonstração e o FAQ sobre recarga, fotos, vídeos e conservação do equipamento.</p>
+            <a href="https://flir.netx.net/file/asset/68387/original/attachment" target="_blank" rel="noopener">Baixar manual em inglês</a>
+          </article>
+        </div>
+        <p class="launch-note small"><strong>Armazenamento a confirmar com a FLIR.</strong> A página oficial informa 12 GB e os três PDFs informam 16 GB. <a href="https://www.flir.com/pt-br/products/scout-pro/#specifications" target="_blank" rel="noopener">Ver especificações</a>.</p>
+      </div>
+    </section>
+  </main>
+
+
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.deck > .slide'));
+    const counter = document.querySelector('#counter');
+    const progress = document.querySelector('#progress');
+    const previous = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const frame = document.querySelector('#video-frame');
+    const speaker = document.querySelector('#speaker');
+    const speakerText = document.querySelector('#speaker-text');
+    const artworkViewer = document.querySelector('#artwork-viewer');
+    const artworkExpanded = document.querySelector('#artwork-expanded');
+    let current = -1;
+
+    function updateVideo(visible) {
+      const player = frame.querySelector('iframe');
+      if (visible && !player && location.protocol !== 'file:') {
+        const video = document.createElement('iframe');
+        video.src = frame.dataset.embed;
+        video.title = 'FLIR Scout Pro em demonstração · Teledyne FLIR';
+        video.allow = 'encrypted-media; fullscreen; picture-in-picture';
+        video.allowFullscreen = true;
+        video.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.append(video);
+        frame.firstElementChild.hidden = true;
+      } else if (!visible && player) {
+        player.remove();
+        frame.firstElementChild.hidden = false;
+      }
+    }
+
+    function showSlide(index, updateAddress = true) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      if (current === clamped) return;
+      current = clamped;
+      const active = slides[current];
+      for (const slide of slides) {
+        slide.hidden = slide !== active;
+        slide.classList.toggle('active', slide === active);
+      }
+      document.body.classList.toggle('light-slide', active.classList.contains('light'));
+      counter.value = `${current + 1} / ${slides.length}`;
+      progress.max = slides.length;
+      progress.value = current + 1;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      speakerText.textContent = active.dataset.speakNote;
+      updateVideo(active.id === 'video');
+      if (updateAddress) history.replaceState(null, '', '#' + active.id);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openAddressSlide() {
+      const index = slides.findIndex(slide => '#' + slide.id === location.hash);
+      showSlide(Math.max(0, index), false);
+    }
+
+    previous.addEventListener('click', () => showSlide(current - 1));
+    next.addEventListener('click', () => showSlide(current + 1));
+    document.querySelector('#notes').addEventListener('click', () => speaker.showModal());
+    for (const trigger of document.querySelectorAll('.artwork-trigger')) {
+      trigger.addEventListener('click', () => {
+        const image = trigger.querySelector('img');
+        artworkExpanded.src = image.currentSrc || image.src;
+        artworkExpanded.alt = image.alt;
+        artworkViewer.showModal();
+      });
+    }
+    artworkViewer.addEventListener('click', event => {
+      if (event.target === artworkViewer) {
+        const bounds = artworkViewer.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          artworkViewer.close();
+        }
+      }
+    });
+    artworkViewer.addEventListener('close', () => {
+      if (!artworkViewer.open) artworkExpanded.removeAttribute('src');
+    });
+    document.querySelector('#fullscreen').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.();
+    });
+    window.addEventListener('hashchange', openAddressSlide);
+    document.addEventListener('keydown', event => {
+      if (speaker.open || artworkViewer.open || event.altKey || event.ctrlKey || event.metaKey) return;
+      const directions = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+      if (event.key in directions) {
+        event.preventDefault();
+        showSlide(current + directions[event.key]);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        showSlide(event.key === 'Home' ? 0 : slides.length - 1);
+      }
+    });
+    openAddressSlide();
+  </script>
+</body></html>
